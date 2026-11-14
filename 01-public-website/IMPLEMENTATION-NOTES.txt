@@ -1,0 +1,44 @@
+MA LUXURY APARTMENTS PUBLIC WEBSITE - IMPLEMENTATION NOTES
+
+What changed in this build
+- Preserves the approved Inter/Poppins, navy/white/gold visual direction.
+- Removes the conventional check-in/check-out search strip.
+- Adds a one-question-at-a-time reservation wizard.
+- Captures guest name, WhatsApp phone, email, email OTP, arrival date, stay duration, guest count and optional note.
+- Calculates checkout date from arrival date + selected number of nights.
+- Shows accommodation total, 50% deposit, remaining accommodation balance and the one-time NGN 50,000 caution fee.
+- Requires a verified Supabase Auth session before the public booking Edge Function accepts a POST.
+- Creates a pending booking in the existing Concierge bookings table.
+- Uses the existing booking overlap exclusion constraint as the final concurrency/double-booking guard.
+- Keeps manual bank transfer and WhatsApp receipt handoff. No payment gateway is added.
+- Limits each apartment's public gallery response to the first nine images.
+- Leaves the existing Concierge frontend and its deployed functions untouched.
+
+Important integration notes
+- The public site and Concierge must use the same Supabase project.
+- The website's service-role key is never placed in browser code.
+- Public booking POSTs require an authenticated, email-confirmed user whose verified email matches the booking email.
+- Pending requests block overlapping dates under the current Concierge migration 007 constraint. Admins must confirm or cancel them in Concierge.
+- The optional booking note is stored in bookings.booking_note. The existing Concierge admin UI does not yet surface this field.
+- The email OTP flow requires the Supabase Magic Link email template to include {{ .Token }}. Configure Auth URL allowlists for the public website domain.
+- The WhatsApp number is inherited from the supplied Concierge config.js (08161298750). Confirm it is the correct public reservations number before launch.
+- Car rental options remain enquiries only. The pictured categories are illustrative and do not represent confirmed owned fleet, rates or availability.
+
+Not yet done / requires owner configuration
+- Enter the production Supabase URL and anon key in app.js.
+- Run additive SQL migrations 011 and 013 in the existing Supabase project.
+- Deploy public-booking-request Edge Function to the existing project.
+- Configure Supabase email OTP template and redirect allowlist.
+- Replace fallback apartment photos with approved MA apartment gallery photos where needed.
+- Verify bank details, WhatsApp number, rates and legal/privacy copy before launch.
+- Run the live acceptance tests in SETUP-INSTRUCTIONS.txt.
+
+This package has had local JavaScript syntax and archive checks only. It has not been connected to production Supabase, deployed, or end-to-end tested against live bookings.
+
+
+VISUAL UPDATE (2026-11-10)
+- Floating contact actions now use a WhatsApp SVG mark and CHAT WITH US label.
+- Cars page category illustrations were replaced with real vehicle photography loaded from Unsplash image URLs.
+- Dark-mode contrast overrides were added for the welcome/booking wizard, landing-page section headings, feedback, success state, and car fleet text.
+- These are frontend-only changes. No SQL migrations or Edge Function redeployment is required.
+- Vehicle photos are illustrative only and do not imply confirmed fleet inventory.

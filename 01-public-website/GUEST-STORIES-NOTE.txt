@@ -1,0 +1,9 @@
+GUEST STORIES CONTENT NOTE
+
+The three guest-story cards on the homepage are clearly labelled illustrative sample stories. They are layout/demo copy, not verified testimonials and must not be represented as genuine customer reviews.
+
+Before public launch, replace the sample names/locations and quotes with feedback supplied by real guests, with their permission. Remove the words "Illustrative sample story" only after the replacement content has been verified and approved.
+
+The story cards use an Apple-inspired stacked notification layout and reveal smoothly as visitors scroll. They are not a carousel.
+
+The homepage hero uses three remote Unsplash image URLs for a slow crossfade. Replace these with licensed MA Luxury Apartments property photography when available.

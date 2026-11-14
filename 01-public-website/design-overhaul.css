@@ -1,0 +1,189 @@
+/* MA Luxury Apartments visual overhaul: editorial hospitality, Inter + Poppins */
+:root{--ma-white:#fff;--ma-paper:#f7f8fa;--ma-navy:#10233f;--ma-navy-2:#183653;--ma-gold:#c59a45;--ma-gold-soft:#ead8b5;--ma-text:#17283d;--ma-muted:#697789;--ma-line:#e3e8ef;--ma-shadow:0 22px 60px rgba(16,35,63,.10);--ma-radius:22px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-family:'Inter',sans-serif;background:var(--ma-white);color:var(--ma-text);letter-spacing:-.012em;-webkit-font-smoothing:antialiased}h1,h2,h3,h4,.brand,.button,.nav-cta,.eyebrow,.filter,.room-tag{font-family:'Poppins','Inter',sans-serif}a{transition:color .2s ease,background .2s ease,transform .25s ease}.site-header{height:88px;padding:0 clamp(22px,6vw,100px);background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(16,35,63,.08);box-shadow:0 5px 28px rgba(16,35,63,.035)}.brand{font-weight:600;letter-spacing:.04em;color:var(--ma-navy);gap:13px}.brand-mark{width:48px;height:48px;border:1px solid var(--ma-gold);border-radius:14px;color:var(--ma-gold);font-family:'Poppins',sans-serif;font-weight:600;font-size:18px}.brand small{font-size:9px;letter-spacing:.22em;color:#778395}.site-header nav{gap:clamp(18px,2.6vw,40px);font:500 13px 'Inter',sans-serif;color:#3e4d61}.site-header nav a{position:relative}.site-header nav a:not(.nav-cta):after{content:'';position:absolute;left:0;right:100%;bottom:-9px;height:2px;background:var(--ma-gold);transition:right .25s}.site-header nav a:hover:after{right:0}.nav-cta{border-radius:999px;padding:14px 22px;background:var(--ma-navy);font-size:12px;letter-spacing:.01em;box-shadow:0 8px 22px rgba(16,35,63,.16)}.nav-cta:hover{background:var(--ma-navy-2);transform:translateY(-2px)}.hero{height:min(790px,78vw);min-height:620px;background:var(--ma-navy);isolation:isolate}.hero-image{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90');background-position:center 55%;transform:scale(1.015);animation:heroReveal 1.2s ease both}.hero-shade{background:linear-gradient(90deg,rgba(7,20,39,.88) 0%,rgba(7,20,39,.62) 39%,rgba(7,20,39,.12) 76%),linear-gradient(0deg,rgba(7,20,39,.38),transparent 48%)}.hero-content{margin-left:clamp(28px,10vw,160px);max-width:700px;animation:rise .8s .1s both}.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:600;color:var(--ma-gold);margin-bottom:19px}.hero h1{font:500 clamp(48px,6.7vw,88px)/1.06 'Poppins',sans-serif;letter-spacing:-.065em;margin:0 0 24px}.hero h1 em,.section h2 em,.experience h2 em,.booking-panel h2 em,.contact-section h2 em,.cars-hero h1 em,.fleet-section h2 em{font-style:normal;color:#e3bd75}.hero-copy{font:400 clamp(15px,1.3vw,18px)/1.85 'Inter',sans-serif;color:#e6edf5;max-width:510px}.button{border-radius:999px;padding:16px 24px;font-size:12px;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:22px;transition:transform .2s,box-shadow .2s,background .2s}.button:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(9,24,44,.18)}.button-gold{background:var(--ma-gold);color:#111f31}.button-gold:hover{background:#d6ad62}.button-dark{background:var(--ma-navy);color:#fff}.button-dark:hover{background:#1a3a5d}.hero-foot{font:500 9px 'Inter',sans-serif;letter-spacing:.16em;color:#dce5f0}.booking-strip{width:min(1120px,calc(100% - 48px));margin:-48px auto 0;position:relative;z-index:4;background:#fff;border:1px solid rgba(16,35,63,.08);border-radius:22px;padding:30px 34px;box-shadow:0 24px 70px rgba(9,24,44,.16)}.booking-strip h2{font:600 24px 'Poppins',sans-serif;letter-spacing:-.04em;color:var(--ma-navy)}.search-form{gap:14px;align-items:end}.search-form label,.booking-modal label{font:600 10px 'Inter',sans-serif;letter-spacing:.1em;color:#718096}.search-form input,.search-form select,.booking-modal input{font:500 14px 'Inter',sans-serif;color:var(--ma-navy);border:1px solid #dfe5ed;border-radius:12px;background:#f8fafc;padding:13px 14px;outline:none;transition:border .2s,box-shadow .2s}.search-form input:focus,.search-form select:focus,.booking-modal input:focus{border-color:var(--ma-gold);box-shadow:0 0 0 3px rgba(197,154,69,.15)}.form-note{font:400 12px 'Inter',sans-serif;color:#738195}.section{padding:112px clamp(24px,7vw,112px)}.section-heading{align-items:end;gap:50px;margin-bottom:42px}.section h2,.experience h2,.booking-panel h2,.contact-section h2{font:500 clamp(34px,4.5vw,56px)/1.16 'Poppins',sans-serif;letter-spacing:-.06em;color:var(--ma-navy);margin:0}.section-heading>p,.experience-copy>p,.contact-section>div>p{font:400 14px/1.9 'Inter',sans-serif;color:var(--ma-muted);max-width:430px}.filter-row{gap:9px;margin-bottom:28px}.filter{border:1px solid var(--ma-line);border-radius:999px;background:#fff;color:#526174;padding:11px 17px;font-size:11px;font-weight:500}.filter.active,.filter:hover{background:var(--ma-navy);border-color:var(--ma-navy);color:#fff}.apartment-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.apartment-card{border:1px solid #e7ebf0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 35px rgba(16,35,63,.055);transition:transform .3s,box-shadow .3s}.apartment-card:hover{transform:translateY(-7px);box-shadow:var(--ma-shadow)}.apartment-image{height:245px;background-position:center;background-size:cover;position:relative}.apartment-image:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(7,20,39,.28))}.room-tag{position:absolute;z-index:1;top:17px;left:17px;background:rgba(255,255,255,.94);color:var(--ma-navy);border-radius:999px;padding:8px 12px;font-size:9px;letter-spacing:.07em}.apartment-body{padding:21px 21px 19px}.apartment-body h3{font:600 18px 'Poppins',sans-serif;letter-spacing:-.04em;color:var(--ma-navy);margin:0 0 5px}.apartment-meta{font:400 11px 'Inter',sans-serif;color:#8793a2}.apartment-bottom{margin-top:20px;padding-top:16px;border-top:1px solid #edf0f4}.rate strong{font:600 18px 'Poppins',sans-serif;color:var(--ma-navy)}.rate small{font:400 11px 'Inter',sans-serif;color:#8490a0}.details-button{border:1px solid #d9e1eb;border-radius:999px;background:#fff;color:var(--ma-navy);padding:10px 15px;font:600 10px 'Inter',sans-serif}.details-button:hover{background:var(--ma-navy);color:#fff;border-color:var(--ma-navy)}.experience{background:#f4f6f9;grid-template-columns:1.05fr .95fr;gap:8%;padding:110px clamp(24px,7vw,112px)}.experience-photo{border-radius:24px;min-height:550px;box-shadow:var(--ma-shadow)}.experience-copy{padding:38px 0}.feature-list>div{border-bottom:1px solid #dce3eb;padding:16px 0;font:500 13px 'Inter',sans-serif;color:var(--ma-navy)}.feature-list b{color:var(--ma-gold);font:600 11px 'Poppins',sans-serif;margin-right:20px}.text-link{font:600 12px 'Inter',sans-serif;color:var(--ma-navy)}.cars-section{background:#fff}.car-grid{gap:22px}.car-card{border:1px solid var(--ma-line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(16,35,63,.05);background:#fff}.car-photo{height:245px}.car-info{padding:20px 22px}.car-info h3{font:600 19px 'Poppins',sans-serif;color:var(--ma-navy)}.booking-panel{background:var(--ma-navy);padding:72px clamp(24px,7vw,112px);color:#fff;border-radius:0}.booking-panel h2{color:#fff}.contact-section{padding:100px clamp(24px,7vw,112px);background:#f7f8fa}.contact-section h2{color:var(--ma-navy)}.contact-details{background:#fff;border:1px solid var(--ma-line);border-radius:20px;padding:30px;box-shadow:var(--ma-shadow)}.contact-details>span{font:600 9px 'Inter',sans-serif;letter-spacing:.16em;color:var(--ma-gold)}.contact-details>a:first-of-type{font:600 25px 'Poppins',sans-serif;color:var(--ma-navy)}footer{background:#0b1b30;color:#dce5f0;padding:35px clamp(24px,7vw,112px);font:400 10px 'Inter',sans-serif;letter-spacing:.04em}.footer-brand{color:#fff}.footer-brand small{color:#a8b5c5}.whatsapp-float{width:64px;height:64px;right:28px;bottom:28px;border-radius:50%;background:#20bd70;box-shadow:0 12px 35px rgba(14,157,89,.35);display:grid;place-items:center;color:#fff}.whatsapp-float span{font-size:25px}.whatsapp-float small{display:none}.modal-backdrop{background:rgba(5,16,30,.68);backdrop-filter:blur(12px)}.booking-modal{width:min(720px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.5);border-radius:26px;padding:clamp(24px,4vw,42px);box-shadow:0 30px 100px rgba(0,0,0,.3)}.booking-modal h2{font:600 31px 'Poppins',sans-serif;letter-spacing:-.05em;color:var(--ma-navy)}.selected-apartment{background:#f3f6f9;border:1px solid #e3e9f0;border-radius:14px;padding:15px;font:500 12px 'Inter',sans-serif;color:var(--ma-navy)}.form-grid{gap:14px}.form-grid label{gap:8px}.price-breakdown{background:#f7f8fa;border-radius:16px;padding:18px;margin:18px 0}.price-line{font:400 12px 'Inter',sans-serif;color:#536276;padding:7px 0}.price-line b{color:var(--ma-navy);font-weight:600}.price-total{border-top:1px solid #dce3eb;margin-top:8px;padding-top:14px;font-weight:600}.payment-note{font:400 12px/1.7 'Inter',sans-serif;color:#647286}.consent{font:400 11px 'Inter',sans-serif!important;letter-spacing:0!important}.success-box{background:#eef8f2;border:1px solid #cce8d7;border-radius:16px;padding:18px;font:400 12px/1.8 'Inter',sans-serif;color:#1d5638}.cars-hero{background:radial-gradient(ellipse at 75% 20%,#29496a,#10233f 65%);padding:145px clamp(24px,7vw,112px) 85px}.cars-hero h1{font:500 clamp(48px,6.7vw,82px)/1.04 'Poppins',sans-serif;letter-spacing:-.065em}.cars-hero>p:not(.eyebrow){font:400 15px/1.85 'Inter',sans-serif}.vehicle-grid{gap:24px}.vehicle-card{border-radius:22px;border-color:#e3e8ef;box-shadow:0 12px 35px rgba(16,35,63,.07);transition:transform .3s,box-shadow .3s}.vehicle-card:hover{transform:translateY(-5px);box-shadow:var(--ma-shadow)}.vehicle-art{height:260px}.vehicle-copy h3{font:600 22px 'Poppins',sans-serif;letter-spacing:-.04em}.vehicle-copy p{font:400 12px/1.75 'Inter',sans-serif}.vehicle-copy .button{border-radius:999px}.vehicle-tag{font:600 9px 'Inter',sans-serif;letter-spacing:.14em}.fleet-note{font:400 11px/1.8 'Inter',sans-serif;color:#748195}
+/* Concierge-matching dark appearance */
+[data-theme="dark"]{color-scheme:dark;--ma-white:#111713;--ma-paper:#151d18;--ma-navy:#101713;--ma-navy-2:#1d2a22;--ma-text:#edf1eb;--ma-muted:#a4afa5;--ma-line:#2d3930;--ma-shadow:0 22px 60px rgba(0,0,0,.28)}[data-theme="dark"] body{background:#111713;color:#edf1eb}[data-theme="dark"] .site-header,[data-theme="dark"] .booking-strip,[data-theme="dark"] .apartment-card,[data-theme="dark"] .car-card,[data-theme="dark"] .contact-details,[data-theme="dark"] .booking-modal{background:#171f19;color:#edf1eb;border-color:#2d3930}[data-theme="dark"] .site-header nav,[data-theme="dark"] .brand,[data-theme="dark"] .section h2,[data-theme="dark"] .experience h2,[data-theme="dark"] .contact-section h2,[data-theme="dark"] .apartment-body h3,[data-theme="dark"] .rate strong,[data-theme="dark"] .vehicle-copy h3{color:#edf1eb}[data-theme="dark"] .brand small,[data-theme="dark"] .apartment-meta,[data-theme="dark"] .section-heading>p,[data-theme="dark"] .experience-copy>p,[data-theme="dark"] .contact-section>div>p,[data-theme="dark"] .vehicle-copy p{color:#a4afa5}[data-theme="dark"] .section,[data-theme="dark"] .cars-section{background:#111713}[data-theme="dark"] .experience,[data-theme="dark"] .contact-section{background:#151d18}[data-theme="dark"] .filter,[data-theme="dark"] .details-button{background:#1b261f;color:#dfe8df;border-color:#344237}[data-theme="dark"] .filter.active{background:#c59a45;color:#111713}[data-theme="dark"] .booking-modal input,[data-theme="dark"] .selected-apartment,[data-theme="dark"] .price-breakdown{background:#202b23;color:#edf1eb;border-color:#344237}[data-theme="dark"] .price-line,[data-theme="dark"] .price-line b,[data-theme="dark"] .payment-note{color:#d4ddd4}[data-theme="dark"] .booking-panel{background:#0b120e}[data-theme="dark"] .feature-list>div{border-color:#344237;color:#e4ebe4}
+.theme-toggle{width:40px;height:40px;border:1px solid var(--ma-line);border-radius:50%;background:transparent;color:var(--ma-navy);font-size:16px;cursor:pointer}.theme-toggle:hover{background:#f1f4f7}[data-theme="dark"] .theme-toggle{color:#fff;border-color:#425044}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes heroReveal{from{opacity:.55;transform:scale(1.07)}to{opacity:1;transform:scale(1.015)}}
+@media(max-width:900px){.apartment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-header nav{gap:16px}.experience{gap:5%}}
+@media(max-width:700px){.site-header{height:72px}.brand-mark{width:42px;height:42px}.site-header nav{display:none;position:absolute;left:14px;right:14px;top:72px;background:#fff;padding:22px;border:1px solid var(--ma-line);border-radius:18px;box-shadow:var(--ma-shadow);flex-direction:column;align-items:stretch}.site-header nav.open{display:flex}[data-theme="dark"] .site-header nav{background:#171f19}.menu-toggle{display:block;color:var(--ma-navy)}[data-theme="dark"] .menu-toggle{color:#fff}.hero{min-height:640px;height:78vh}.hero-content{margin:0 26px}.hero h1{font-size:clamp(44px,13vw,66px)}.hero-foot{left:26px;right:26px;font-size:8px}.booking-strip{margin:-26px 14px 0;width:auto;padding:24px 20px}.search-form{grid-template-columns:1fr 1fr}.search-form .button{grid-column:1/-1}.section{padding:76px 20px}.section-heading{display:block}.section-heading>p{margin-top:18px}.apartment-grid{grid-template-columns:1fr}.apartment-image{height:245px}.experience{display:block;padding:75px 20px}.experience-photo{min-height:330px;margin-bottom:30px}.experience-copy{padding:0}.booking-panel{display:block;padding:55px 24px}.booking-panel .button{margin-top:24px}.contact-section{display:block;padding:72px 20px}.contact-details{margin-top:26px}.vehicle-grid{grid-template-columns:1fr}.vehicle-art{height:220px}.vehicle-copy{padding:20px;align-items:flex-start;flex-direction:column}.vehicle-copy .button{width:100%}.cars-hero{padding:120px 24px 80px}.cars-hero h1{font-size:clamp(43px,12vw,65px)}footer{display:flex;flex-wrap:wrap;gap:20px}.footer-brand{width:100%}.whatsapp-float{width:58px;height:58px;right:18px;bottom:18px}}
+/* Guided, one-question-at-a-time reservation flow */
+.booking-wizard{max-width:650px;padding:34px 32px 28px}.wizard-progress{height:4px;background:rgba(16,35,63,.12);border-radius:20px;margin:18px 0 9px;overflow:hidden}.wizard-progress span{display:block;height:100%;width:16.66%;background:#c59a45;transition:width .25s ease}.wizard-step-count{font-size:10px;letter-spacing:.16em;color:#8b8b8b;font-weight:700;margin-bottom:14px}.question-card{background:#f7f7f5;border:1px solid rgba(16,35,63,.08);border-radius:18px;padding:24px;margin:18px 0;min-height:190px}.question-card h3{font:600 23px/1.25 Poppins,Inter,sans-serif;color:#10233f;margin:0 0 8px}.question-card p{color:#777;font-size:13px;line-height:1.6;margin:0 0 18px}.question-card label{display:block;font-size:12px;font-weight:600;color:#34445a;margin:12px 0 6px}.question-card input,.question-card select,.question-card textarea{width:100%;padding:14px 15px;border:1px solid #d9dce0;border-radius:10px;background:#fff;color:#182b45;font:14px Inter,sans-serif;outline:none}.question-card input:focus,.question-card textarea:focus{border-color:#c59a45;box-shadow:0 0 0 3px #c59a4520}.wizard-actions{display:flex;justify-content:space-between;gap:12px}.wizard-actions button{min-width:120px}.button-outline{background:transparent;border:1px solid #c9cdd2;color:#10233f}.question-card .choice-row{display:flex;gap:10px;flex-wrap:wrap}.question-card .choice{border:1px solid #d9dce0;background:white;border-radius:12px;padding:13px 16px;cursor:pointer;font-size:13px}.question-card .choice.selected{border-color:#c59a45;background:#fffaf0}.question-card .summary-line{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #e5e5e2;font-size:13px}.question-card .summary-line strong{text-align:right}.question-card .inline-error{color:#a52a2a;font-size:12px;margin-top:12px}.booking-wizard .form-note{white-space:pre-line}.booking-wizard .success-box{line-height:1.8}.booking-wizard .success-box a{display:inline-block;margin-top:12px}
+html[data-theme="dark"] .question-card{background:#172538;border-color:#293b51}html[data-theme="dark"] .question-card h3{color:#f3f5f8}html[data-theme="dark"] .question-card p,html[data-theme="dark"] .question-card label{color:#bdc6d2}html[data-theme="dark"] .question-card input,html[data-theme="dark"] .question-card select,html[data-theme="dark"] .question-card textarea,html[data-theme="dark"] .question-card .choice{background:#102033;color:#f4f5f7;border-color:#34475e}html[data-theme="dark"] .question-card .summary-line{border-color:#34475e}html[data-theme="dark"] .button-outline{color:#f4f5f7;border-color:#53647a}
+@media(max-width:600px){.booking-wizard{padding:26px 18px 20px}.question-card{padding:19px;min-height:170px}.question-card h3{font-size:20px}.wizard-actions button{min-width:0;flex:1}}
+.selected-apartment-title{font-size:13px;font-weight:600;color:#10233f;margin:8px 0 12px}.wizard-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 16px}.wizard-gallery img{width:100%;height:76px;object-fit:cover;border-radius:8px;background:#e9e9e7}.booking-wizard .selected-apartment{display:block}html[data-theme="dark"] .selected-apartment-title{color:#edf2f8}@media(max-width:600px){.wizard-gallery img{height:62px}}
+
+
+/* WhatsApp brand icon and real vehicle photography */
+.whatsapp-float{width:auto;min-width:64px;height:64px;padding:8px 13px;border-radius:999px;display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:center}
+.whatsapp-float .whatsapp-icon{width:29px;height:29px;display:grid;place-items:center;flex:0 0 auto}
+.whatsapp-float .whatsapp-icon svg{width:100%;height:100%;display:block}
+.whatsapp-float small{display:block;font:700 8px/1 Inter,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.vehicle-art{padding:0!important;background:#1b2733;}
+.vehicle-art .vehicle-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center 55%;}
+.vehicle-art .vehicle-tag{z-index:3;}
+@media(max-width:700px){.whatsapp-float{min-width:58px;height:58px;padding:8px 11px;right:16px;bottom:16px}.whatsapp-float .whatsapp-icon{width:27px;height:27px}.whatsapp-float small{font-size:7px}}
+
+/* Dark-mode contrast fixes for the welcome and booking experience */
+html[data-theme="dark"] .booking-modal h2,
+html[data-theme="dark"] .booking-modal h3,
+html[data-theme="dark"] .booking-modal .selected-apartment-title{color:#f2f5f1!important}
+html[data-theme="dark"] .booking-modal,
+html[data-theme="dark"] .booking-modal p,
+html[data-theme="dark"] .booking-modal .form-note,
+html[data-theme="dark"] #bookingFeedback{color:#c8d2ca}
+html[data-theme="dark"] .wizard-step-count{color:#b8c4ba}
+html[data-theme="dark"] .question-card{background:#17231b;border-color:#344438;color:#edf3ed}
+html[data-theme="dark"] .question-card h3{color:#f2f5f1}
+html[data-theme="dark"] .question-card p,
+html[data-theme="dark"] .question-card label{color:#c5d0c7}
+html[data-theme="dark"] .question-card .summary-line,
+html[data-theme="dark"] .question-card .summary-line strong{color:#e4ece5}
+html[data-theme="dark"] .booking-modal .success-box,
+html[data-theme="dark"] .question-card .success-box{background:#193426;border-color:#315c43;color:#d9f2e1}
+html[data-theme="dark"] .booking-modal .inline-error{color:#ffaaa5}
+html[data-theme="dark"] .booking-modal .modal-close{color:#edf3ed}
+html[data-theme="dark"] .booking-modal .button-dark{background:#c59a45;color:#111713}
+html[data-theme="dark"] .cars-hero .hero-caption{color:#e0e8ef}
+html[data-theme="dark"] .fleet-section .section-heading h2,
+html[data-theme="dark"] .fleet-section .vehicle-copy h3{color:#edf1eb}
+html[data-theme="dark"] .fleet-section .section-heading>p,
+html[data-theme="dark"] .fleet-section .vehicle-copy p,
+html[data-theme="dark"] .fleet-section .fleet-note{color:#b7c2b8}
+html[data-theme="dark"] .fleet-section{background:#111713}
+html[data-theme="dark"] .vehicle-card{background:#171f19;border-color:#344237}
+
+
+/* Dark-mode title contrast: homepage apartment and car names */
+html[data-theme="dark"] .apartment-card .apartment-body h3,
+html[data-theme="dark"] .car-card .car-info h3,
+html[data-theme="dark"] .vehicle-card .vehicle-copy h3 {
+  color: #edf1eb !important;
+}
+html[data-theme="dark"] .apartment-card,
+html[data-theme="dark"] .car-card {
+  color: #edf1eb;
+}
+
+/* Final homepage dark-mode contrast: experience CTA and contact number */
+html[data-theme="dark"] .experience-copy .text-link,
+html[data-theme="dark"] .experience-copy a.text-link,
+html[data-theme="dark"] .contact-details > a:not(.text-link) {
+  color: #f0c978 !important;
+}
+html[data-theme="dark"] .contact-details > a:not(.text-link) {
+  text-shadow: 0 0 1px rgba(0,0,0,.25);
+}
+html[data-theme="dark"] .contact-details > span { color: #b8c4ba !important; }
+
+/* Homepage hero: restrained four-image crossfade with a long, gentle dissolve */
+.hero { isolation: isolate; }
+.hero .hero-image {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.025);
+  animation: none !important;
+  transition: opacity 2s ease-in-out, transform 14s ease-out, visibility 0s linear 2s;
+  will-change: opacity, transform;
+}
+.hero .hero-slide-one {
+  background-image: url('./assets/images/1.jpeg');
+}
+
+.hero .hero-slide-two {
+  background-image: url('./assets/images/2.jpeg');
+}
+
+.hero .hero-slide-three {
+  background-image: url('./assets/images/3.jpeg');
+}
+
+.hero .hero-slide-four {
+  background-image: url('./assets/images/4.jpeg');
+}
+
+.hero-slide {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero .hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1.075);
+  transition: opacity 2s ease-in-out, transform 14s ease-out, visibility 0s;
+}
+.hero .hero-shade { z-index: 1; }
+.hero .hero-content, .hero .hero-foot { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-image { transition: none; transform: none; }
+}
+
+/* Apple-inspired stacked guest story notifications, revealed on scroll */
+.guest-stories { background: #f2f0e9; overflow: clip; }
+.guest-stories-heading { margin-bottom: 48px; }
+.story-stack { width: min(760px, 100%); margin: 0 auto; position: relative; padding: 8px 0 30px; }
+.story-card { position: relative; background: rgba(255,255,252,.96); color: #172019; border: 1px solid rgba(23,32,25,.08); border-radius: 22px; padding: 25px 28px 23px; box-shadow: 0 18px 55px rgba(21,29,22,.10); margin: 0 auto 18px; width: 100%; opacity: 0; transform: translateY(38px) scale(.97); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.25,1); }
+.story-card:nth-child(2) { width: calc(100% - 28px); margin-top: -5px; transition-delay: .12s; }
+.story-card:nth-child(3) { width: calc(100% - 56px); margin-top: -5px; transition-delay: .24s; }
+.story-card.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.story-topline { display: flex; align-items: center; gap: 12px; }
+.story-avatar { width: 43px; height: 43px; flex: 0 0 43px; display: grid; place-items: center; border-radius: 50%; background: #243b32; color: #fff; font: 600 12px Inter,sans-serif; letter-spacing: .04em; }
+.story-avatar.avatar-gold { background: #a77e3e; }
+.story-avatar.avatar-sage { background: #687e69; }
+.story-topline b { display: block; font: 600 12px Inter,sans-serif; color: #172019; }
+.story-topline small { display: block; margin-top: 4px; color: #8b918a; font: 10px Inter,sans-serif; }
+.story-stars { margin-left: auto; color: #b58e4d; font-size: 12px; letter-spacing: 2px; white-space: nowrap; }
+.story-card > p { color: #4e574f; font: 14px/1.85 Inter,sans-serif; margin: 19px 0 15px; }
+.story-tag { display: inline-block; border-radius: 30px; padding: 7px 11px; background: #f1eee5; color: #75613e; font: 10px Inter,sans-serif; }
+.story-disclaimer { width: min(760px,100%); margin: 6px auto 0; color: #777f76; font: 10px/1.7 Inter,sans-serif; text-align: center; }
+html[data-theme="dark"] .guest-stories { background: #0f1712; }
+html[data-theme="dark"] .guest-stories .section-heading h2 { color: #edf1eb; }
+html[data-theme="dark"] .guest-stories .section-heading > p,
+html[data-theme="dark"] .story-disclaimer { color: #aab6ac; }
+html[data-theme="dark"] .story-card { background: #1a251e; border-color: #35453a; color: #edf1eb; box-shadow: 0 18px 55px rgba(0,0,0,.28); }
+html[data-theme="dark"] .story-topline b { color: #f0f4ef; }
+html[data-theme="dark"] .story-topline small { color: #a5b0a7; }
+html[data-theme="dark"] .story-card > p { color: #d0d9d1; }
+html[data-theme="dark"] .story-tag { background: #2b392e; color: #e5c88f; }
+@media (max-width: 650px) {
+  .story-card, .story-card:nth-child(2), .story-card:nth-child(3) { width: 100%; padding: 21px 19px; }
+  .story-topline b { font-size: 11px; }
+  .story-card > p { font-size: 13px; }
+  .story-stars { font-size: 10px; letter-spacing: 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-card { opacity: 1; transform: none; transition: none; }
+}
+/* Keep hero image layers above the hero background and below all content */
+.hero .hero-image { z-index: 0; }
+.hero .hero-shade { z-index: 1; }
+.hero .hero-content, .hero .hero-foot { z-index: 2; }
+
+/* Bidirectional scroll reveal: cards animate in and out when scrolling either way */
+.story-card { will-change: opacity, transform; }
+.story-card:nth-child(2) { transition-delay: .10s; }
+.story-card:nth-child(3) { transition-delay: .20s; }
+@media (prefers-reduced-motion: reduce) { .story-card { transition: none !important; } }
+
+
+/* MA Luxury Apartments: Opebi Residence and guest stories typography */
+#residence-details,
+#guest-stories { font-family: 'Inter', sans-serif; }
+#residence-details h2,
+#residence-details h3,
+#guest-stories h2 { font-family: 'Poppins', sans-serif !important; }
+#residence-details p,
+#residence-details span,
+#residence-details label,
+#residence-details input,
+#residence-details select,
+#residence-details button,
+#guest-stories p,
+#guest-stories small,
+#guest-stories b,
+#guest-stories .story-tag { font-family: 'Inter', sans-serif !important; }
+#guest-stories .story-topline b { font-weight: 600; }
+#guest-stories .story-card > p { font-family: 'Inter', sans-serif !important; }

@@ -1,0 +1,59 @@
+MA LUXURY APARTMENTS PUBLIC WEBSITE
+===================================
+
+WHAT THIS PACKAGE CONTAINS
+- Standalone premium public website (index.html, styles.css, app.js)
+- Supabase Edge Function: public-booking-request
+- No edits to the existing Guest Concierge application
+- Additive migrations 011 and 013 store the guest phone number and optional booking note
+
+IMPORTANT BEFORE DEPLOYMENT
+1. This is a separate website project. Do not copy these files over the existing Concierge project.
+2. In app.js, set SUPABASE_URL and SUPABASE_ANON_KEY to the existing production Supabase project URL and anon/public key.
+   Do not put a service-role key in app.js or any browser file.
+3. WhatsApp is currently configured from the number in the supplied Concierge config.js: 08161298750 -> 2348161298750.
+   Confirm this is the correct public reservations number before publishing.
+4. The OPay transfer details and the 11 apartment rates are included from the project information supplied.
+5. Car rental cards are enquiry-only placeholders. No vehicle inventory, rental rates, or live car availability were supplied.
+   Replace illustrative images and add confirmed fleet details before advertising specific cars.
+
+SUPABASE SETUP
+A. In the EXISTING Concierge Supabase project, run `supabase/migrations/011_public_booking_guest_phone.sql`, then `supabase/migrations/013_public_booking_note.sql`. Both are additive and safe to run more than once. Do not replace migrations 001-010. If migration 011 has already been run, it is safe to run again.
+B. Deploy the function to the SAME Supabase project used by the existing Concierge:
+   supabase functions deploy public-booking-request --project-ref cxaogbpfzgsxwxrxikdd
+C. Confirm the function has the standard Supabase environment variables SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Supabase Edge Functions normally provide these automatically. Never expose the service role key to the website.
+D. In Supabase Authentication > URL Configuration, add the public website URL to the allowed redirect URLs and set the correct Site URL.
+E. In Authentication > Email Templates, configure the Magic Link template to display the one-time code using `{{ .Token }}`. This site uses email OTP verification before a booking request can be submitted. Test delivery and spam-folder behaviour before launch.
+D. The public site loads apartment inventory, gallery images and date-specific availability through this Edge Function. It does not require anonymous SELECT access to bookings, maintenance or property_units.
+
+BOOKING BEHAVIOUR
+- The edge function validates the signed-in, email-confirmed Supabase user, matching verified email, guest data, dates, apartment inventory and maintenance blocks.
+- It inserts a booking directly into the existing bookings table with booking_status='pending'.
+- The existing bookings_no_active_overlap exclusion constraint is the final protection against concurrent double bookings.
+- Pending bookings block overlapping dates until an admin confirms or cancels them in the Concierge.
+- Email verification is required before submission. The booking request is not confirmed just because the guest submits the form or transfers money.
+- The guest is instructed to transfer the 50% accommodation deposit and send the receipt/reference through WhatsApp.
+- The one-time ₦50,000 caution fee is shown as payable at check-in, not included in the deposit.
+
+PRICING RULES INCLUDED
+- Accommodation = nightly rate x nights.
+- Deposit = 50% of accommodation (rounded up to the next naira).
+- Remaining 50% accommodation is payable on check-in.
+- ₦50,000 caution fee is payable once on check-in.
+
+TESTING BEFORE LAUNCH
+1. Test with a future date and an apartment known to be free.
+2. Verify a pending booking appears in the existing Concierge admin Bookings page.
+3. Submit the same apartment and overlapping dates again. It must be rejected.
+4. Add a maintenance block in Concierge and verify the public request is rejected for those dates.
+5. Cancel the test booking in Concierge and verify the dates can be requested again.
+6. Test on an actual phone, including WhatsApp handoff and the receipt message.
+7. Confirm the WhatsApp number, rates, bank details, apartment photos, and legal/privacy wording before public launch.
+
+KNOWN SCOPE LIMITATIONS
+- Email OTP verification creates/signs in a Supabase Auth guest account. No password is collected by this flow, and no online payment is processed.
+- The site does not collect receipt uploads. Guests send receipts to WhatsApp as requested.
+- Car rentals are contact/enquiry cards only until the confirmed fleet and pricing are provided.
+- The public gallery uses the existing apartment_images table. Existing gallery storage URLs are public URLs by design in migration 010.
+- The site has not been connected to your live Supabase credentials or deployed from this workspace. Complete the setup and tests above before launch.
+- Optional guest notes are stored in `bookings.booking_note`; the current Concierge admin screen does not display this new field yet, so do not rely on it for urgent operational instructions until an admin UI display is added.
