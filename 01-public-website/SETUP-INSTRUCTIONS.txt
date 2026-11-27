@@ -32,13 +32,11 @@ BOOKING BEHAVIOUR
 - The existing bookings_no_active_overlap exclusion constraint is the final protection against concurrent double bookings.
 - Pending bookings block overlapping dates until an admin confirms or cancels them in the Concierge.
 - Email verification is required before submission. The booking request is not confirmed just because the guest submits the form or transfers money.
-- The guest is instructed to transfer the 50% accommodation deposit and send the receipt/reference through WhatsApp.
+- The guest sees the full accommodation total. There is no 50% deposit split in the public booking flow.
 - The one-time ₦50,000 caution fee is shown as payable at check-in, not included in the deposit.
 
 PRICING RULES INCLUDED
 - Accommodation = nightly rate x nights.
-- Deposit = 50% of accommodation (rounded up to the next naira).
-- Remaining 50% accommodation is payable on check-in.
 - ₦50,000 caution fee is payable once on check-in.
 
 TESTING BEFORE LAUNCH
@@ -52,8 +50,17 @@ TESTING BEFORE LAUNCH
 
 KNOWN SCOPE LIMITATIONS
 - Email OTP verification creates/signs in a Supabase Auth guest account. No password is collected by this flow, and no online payment is processed.
-- The site does not collect receipt uploads. Guests send receipts to WhatsApp as requested.
+- The site does not collect receipt uploads. OPay checkout is not yet activated; do not accept online payment until its server-side Edge Function, merchant credentials, callback verification and payment-status check have been configured and tested.
 - Car rentals are contact/enquiry cards only until the confirmed fleet and pricing are provided.
 - The public gallery uses the existing apartment_images table. Existing gallery storage URLs are public URLs by design in migration 010.
 - The site has not been connected to your live Supabase credentials or deployed from this workspace. Complete the setup and tests above before launch.
 - Optional guest notes are stored in `bookings.booking_note`; the current Concierge admin screen does not display this new field yet, so do not rely on it for urgent operational instructions until an admin UI display is added.
+
+
+OPAY PAYMENT INTEGRATION REQUIREMENTS
+- Use OPay Express Checkout / Cashier Create Payment from the official documentation: https://documentation.opaycheckout.com/
+- Keep OPay merchant ID and secret key in Supabase Edge Function secrets only. Never add them to app.js or other browser files.
+- Implement server-side payment creation, callback signature verification, and a server-side Payment Status API check before marking a booking as paid.
+- OPay's documentation describes public-key authentication for Cashier Create Payment and HMAC-SHA512 signature authentication for other payment APIs. Confirm the selected cashier endpoint and payload against the merchant account's enabled payment product.
+- Required deployment placeholders: OPAY_MERCHANT_ID, OPAY_PUBLIC_KEY, OPAY_SECRET_KEY, OPAY_ENV (sandbox/live), OPAY_CALLBACK_URL. Configure these as Supabase Edge Function secrets after receiving credentials from MA's OPay merchant dashboard.
+- Paystack is not configured in this package. Add its public key to frontend configuration only if using its hosted checkout; keep its secret key server-side.

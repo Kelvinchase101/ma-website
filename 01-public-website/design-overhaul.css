@@ -187,3 +187,16 @@ html[data-theme="dark"] .story-tag { background: #2b392e; color: #e5c88f; }
 #guest-stories .story-tag { font-family: 'Inter', sans-serif !important; }
 #guest-stories .story-topline b { font-weight: 600; }
 #guest-stories .story-card > p { font-family: 'Inter', sans-serif !important; }
+
+/* Clear all-in total and readable amenities in both themes */
+.booking-grand-total{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 10px;padding:18px 20px;border:1px solid #c59a45;border-radius:14px;background:#fff8e8;color:#182b45}
+.booking-grand-total span{font-size:13px;font-weight:700;letter-spacing:.02em}
+.booking-grand-total strong{font-size:clamp(25px,4vw,36px);line-height:1.1;font-weight:900;letter-spacing:-.035em;white-space:nowrap}
+html[data-theme="dark"] .preview-amenities{background:#172538;border-color:#34475e;color:#f4f6f8}
+html[data-theme="dark"] .preview-amenities h3{color:#f4f6f8}
+html[data-theme="dark"] .preview-amenities li{background:#26384d;color:#e8edf3;border:1px solid #3b5068}
+html[data-theme="dark"] .preview-amenities li:before{color:#d7b66f}
+html[data-theme="dark"] .booking-grand-total{background:#2b2a22;border-color:#b8944e;color:#fff4d9}
+html[data-theme="dark"] .booking-grand-total span{color:#e9d7ae}
+html[data-theme="dark"] .booking-grand-total strong{color:#fff4d9}
+@media(max-width:480px){.booking-grand-total{align-items:flex-start;flex-direction:column;gap:8px}.booking-grand-total strong{font-size:30px}}

@@ -6,11 +6,11 @@ What changed in this build
 - Adds a one-question-at-a-time reservation wizard.
 - Captures guest name, WhatsApp phone, email, email OTP, arrival date, stay duration, guest count and optional note.
 - Calculates checkout date from arrival date + selected number of nights.
-- Shows accommodation total, 50% deposit, remaining accommodation balance and the one-time NGN 50,000 caution fee.
+- Shows the full accommodation total without a 50% deposit split; the one-time NGN 50,000 caution fee remains separate.
 - Requires a verified Supabase Auth session before the public booking Edge Function accepts a POST.
 - Creates a pending booking in the existing Concierge bookings table.
 - Uses the existing booking overlap exclusion constraint as the final concurrency/double-booking guard.
-- Keeps manual bank transfer and WhatsApp receipt handoff. No payment gateway is added.
+- Booking request confirmation is separate from payment. OPay payment gateway is not yet live; merchant credentials and server-side payment endpoints are still required.
 - Limits each apartment's public gallery response to the first nine images.
 - Leaves the existing Concierge frontend and its deployed functions untouched.
 
